@@ -7,7 +7,7 @@ RUN apt-get update && \
         ca-certificates curl gnupg unzip && \
     rm -rf /var/lib/apt/lists/*
 
-COPY build/fetch.sh /usr/local/bin/fetch
+COPY --chmod=755 build/fetch.sh /usr/local/bin/fetch
 COPY build/arch.sh /usr/local/lib/arch.sh
 COPY build/aws-cli.asc /tmp/aws-cli.asc
 

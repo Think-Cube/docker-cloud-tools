@@ -1,0 +1,6 @@
+ignored:
+  # apt packages come from a digest-pinned base and are refreshed by the weekly rebuild;
+  # the cloud CLIs installed with apt are pinned explicitly.
+  - DL3008
+  # build/arch.sh is sourced from inside the image, where ShellCheck cannot follow it.
+  - SC1091

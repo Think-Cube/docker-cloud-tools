@@ -1,0 +1,100 @@
+# Versions Dependabot does not track; checked weekly by .github/workflows/version-check.yml.
+# Each tool is pinned by an ARG in the Dockerfile; its checksum comes from the release, except for Bicep.
+checks:
+  - name: Azure CLI
+    file: Dockerfile
+    pattern: 'ARG AZURE_CLI_VERSION=(\S+)'
+    source: github-release
+    repository: Azure/azure-cli
+    tag-prefix: azure-cli-
+    note: Check that the apt repository has the version for noble.
+  - name: Bicep
+    file: Dockerfile
+    pattern: 'ARG BICEP_VERSION=(\S+)'
+    source: github-release
+    repository: Azure/bicep
+    note: Also update BICEP_SHA256_AMD64 and BICEP_SHA256_ARM64 with the SHA-256 of bicep-linux-x64 and bicep-linux-arm64.
+  - name: kubectl
+    file: Dockerfile
+    pattern: 'ARG KUBECTL_VERSION=(\S+)'
+    source: github-release
+    repository: kubernetes/kubernetes
+  - name: kubelogin
+    file: Dockerfile
+    pattern: 'ARG KUBELOGIN_VERSION=(\S+)'
+    source: github-release
+    repository: Azure/kubelogin
+  - name: Helm
+    file: Dockerfile
+    pattern: 'ARG HELM_VERSION=(\S+)'
+    source: github-release
+    repository: helm/helm
+  - name: Kustomize
+    file: Dockerfile
+    pattern: 'ARG KUSTOMIZE_VERSION=(\S+)'
+    source: github-release
+    repository: kubernetes-sigs/kustomize
+    tag-prefix: kustomize/v
+  - name: k9s
+    file: Dockerfile
+    pattern: 'ARG K9S_VERSION=(\S+)'
+    source: github-release
+    repository: derailed/k9s
+  - name: kubectx
+    file: Dockerfile
+    pattern: 'ARG KUBECTX_VERSION=(\S+)'
+    source: github-release
+    repository: ahmetb/kubectx
+  - name: stern
+    file: Dockerfile
+    pattern: 'ARG STERN_VERSION=(\S+)'
+    source: github-release
+    repository: stern/stern
+  - name: Argo CD CLI
+    file: Dockerfile
+    pattern: 'ARG ARGOCD_VERSION=(\S+)'
+    source: github-release
+    repository: argoproj/argo-cd
+  - name: Terraform
+    file: Dockerfile
+    pattern: 'ARG TERRAFORM_VERSION=(\S+)'
+    source: github-release
+    repository: hashicorp/terraform
+  - name: TFLint
+    file: Dockerfile
+    pattern: 'ARG TFLINT_VERSION=(\S+)'
+    source: github-release
+    repository: terraform-linters/tflint
+  - name: terraform-docs
+    file: Dockerfile
+    pattern: 'ARG TERRAFORM_DOCS_VERSION=(\S+)'
+    source: github-release
+    repository: terraform-docs/terraform-docs
+  - name: Trivy
+    file: Dockerfile
+    pattern: 'ARG TRIVY_VERSION=(\S+)'
+    source: github-release
+    repository: aquasecurity/trivy
+  - name: Cosign
+    file: Dockerfile
+    pattern: 'ARG COSIGN_VERSION=(\S+)'
+    source: github-release
+    repository: sigstore/cosign
+  - name: yq
+    file: Dockerfile
+    pattern: 'ARG YQ_VERSION=(\S+)'
+    source: github-release
+    repository: mikefarah/yq
+  - name: AWS CLI
+    file: Dockerfile
+    pattern: 'ARG AWS_CLI_VERSION=(\S+)'
+    source: docker-hub
+    repository: amazon/aws-cli
+    tag-pattern: '(\d+\.\d+\.\d+)'
+    note: The signing key in build/aws-cli.asc expires on 2027-07-01; replace it with the current key from the AWS CLI user guide when AWS publishes it.
+  - name: Google Cloud CLI
+    file: Dockerfile
+    pattern: 'ARG GCLOUD_VERSION=(\S+)'
+    source: docker-hub
+    repository: google/cloud-sdk
+    tag-pattern: '(\d+\.\d+\.\d+)'
